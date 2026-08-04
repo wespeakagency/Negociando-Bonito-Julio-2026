@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Reporte de resultados de Negociando Bonito, julio de 2026." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <title>Negociando Bonito | Reporte de julio 2026</title>
+    <style>
+      :root {
+        --ink: #171313;
+        --quiet: #655b59;
+        --paper: #f6f2ed;
+        --cream: #fffdf9;
+        --line: #ddd3cb;
+        --wine: #5f1e2a;
+        --brick: #9c473f;
+        --rose: #e8cfc8;
+        --blue: #2c5260;
+        --soft-blue: #dbe8ea;
+        --shadow: 0 16px 34px rgba(29, 18, 15, 0.08);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", Arial, sans-serif; line-height: 1.48; }
+      h1, h2, h3, p { margin: 0; }
+      h1, h2 { font-family: "Playfair Display", Georgia, serif; line-height: 1.03; }
+      .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+      .eyebrow { margin-bottom: 11px; color: var(--brick); font: 700 11px "DM Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
+      .section { padding: 78px 0; }
+      .section.alt { background: var(--cream); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .section.dark { color: #fff; background: #1a1615; }
+      .section.dark .eyebrow { color: #e7b4a9; }
+      .section.dark p { color: #d9ceca; }
+      .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(230px, 360px); gap: 32px; align-items: end; margin-bottom: 28px; }
+      .section-head h2 { font-size: clamp(2rem, 4.2vw, 3.55rem); }
+      .section-head > p { color: var(--quiet); font-size: .97rem; }
+      .section.dark .section-head > p { color: #d9ceca; }
+      .hero { min-height: 620px; display: flex; padding: 27px 0 70px; color: #fff; background: #100e0e url("assets/negociando-bonito-conversacion.png") center/cover no-repeat; position: relative; isolation: isolate; }
+      .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(12, 10, 10, .84) 0%, rgba(12, 10, 10, .61) 48%, rgba(12, 10, 10, .18) 100%); }
+      .hero .wrap { display: flex; flex-direction: column; }
+      .topline { display: flex; justify-content: space-between; gap: 20px; align-items: center; color: #dfc6c0; font: 500 12px "DM Mono", monospace; letter-spacing: .035em; }
+      .brand { display: flex; align-items: center; gap: 10px; color: #fff; font: 700 13px "DM Sans", sans-serif; letter-spacing: .06em; }
+      .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; color: #efc8bd; font: 600 14px "Playfair Display", serif; }
+      .hero-copy { max-width: 780px; margin: auto 0 42px; }
+      .hero h1 { max-width: 760px; font-size: clamp(3.65rem, 8.4vw, 7.5rem); }
+      .hero p { max-width: 595px; margin-top: 20px; color: #f3e8e4; font-size: clamp(1.05rem, 2vw, 1.25rem); }
+      .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+      .hero-meta span { padding: 7px 10px; border: 1px solid rgba(255,255,255,.3); background: rgba(20, 15, 15, .38); font: 500 11px "DM Mono", monospace; letter-spacing: .03em; }
+      .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .metric { min-height: 176px; padding: 21px; border: 1px solid var(--line); background: var(--cream); box-shadow: var(--shadow); }
+      .metric b { display: block; color: var(--wine); font-size: clamp(2.15rem, 4vw, 3.55rem); line-height: .94; }
+      .metric span { display: block; margin-top: 13px; font: 700 10px "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+      .metric p { margin-top: 10px; color: var(--quiet); font-size: .85rem; }
+      .signal { display: grid; grid-template-columns: 1.6fr 1fr; gap: 1px; margin-top: 14px; border: 1px solid var(--line); background: var(--line); }
+      .signal > div { padding: 19px 21px; background: var(--cream); }
+      .signal .lead { background: var(--rose); }
+      .signal strong { display: block; color: var(--wine); font-size: 1.55rem; line-height: 1.15; }
+      .signal span { display: block; margin-top: 6px; color: var(--quiet); font-size: .88rem; }
+      .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+      .paid-panel { padding: 29px; color: #fff; background: var(--wine); }
+      .paid-panel h3, .insight h3 { font: 600 1.55rem "Playfair Display", Georgia, serif; }
+      .paid-panel .money { display: block; margin: 27px 0 10px; font-size: clamp(3.2rem, 6vw, 5rem); font-weight: 700; line-height: .88; }
+      .paid-panel p { color: #eedbd7; }
+      .submetrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 27px; }
+      .submetrics div { padding-top: 10px; border-top: 1px solid rgba(255,255,255,.28); }
+      .submetrics b { display: block; font-size: 1.35rem; }
+      .submetrics span { color: #edd6d1; font-size: .8rem; }
+      .funnel { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+      .funnel-step { min-height: 215px; padding: 21px; background: var(--cream); }
+      .funnel-step.primary { background: var(--soft-blue); }
+      .funnel-step b { display: block; color: var(--blue); font-size: clamp(2.35rem, 4vw, 4rem); line-height: .93; }
+      .funnel-step span { display: block; margin-top: 13px; color: var(--ink); font: 700 10px "DM Mono", monospace; letter-spacing: .07em; text-transform: uppercase; }
+      .funnel-step p { margin-top: 12px; color: var(--quiet); font-size: .87rem; }
+      .panel-note { margin-top: 18px; padding: 18px 21px; border-left: 4px solid var(--brick); background: #fff8f4; }
+      .panel-note strong { display: block; margin-bottom: 4px; }
+      .panel-note p { color: var(--quiet); font-size: .9rem; }
+      .table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--cream); box-shadow: var(--shadow); }
+      table { width: 100%; min-width: 700px; border-collapse: collapse; }
+      th, td { padding: 15px 16px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { background: #f0e7e1; color: var(--wine); font: 700 10px "DM Mono", monospace; letter-spacing: .07em; text-transform: uppercase; }
+      td { color: var(--quiet); font-size: .91rem; }
+      td strong { color: var(--ink); }
+      tr:last-child td { border-bottom: 0; }
+      .audio-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; }
+      .audio-grid.solo { grid-template-columns: 1fr; }
+      .audio-stage { padding: 29px; background: #24201f; }
+      .audio-stage h3 { margin-bottom: 13px; color: #fff; font: 600 1.65rem "Playfair Display", Georgia, serif; }
+      .audio-stage > p { color: #d9ceca; }
+      .listen-number { display: block; margin: 30px 0 6px; color: #edb7aa; font-size: clamp(4.2rem, 8vw, 6.8rem); font-weight: 700; line-height: .84; }
+      .listen-label { color: #fff; font: 700 11px "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+      .audio-mini { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 28px; background: #5d514e; }
+      .audio-mini.single { grid-template-columns: 1fr; }
+      .audio-mini div { padding: 14px; background: #302a28; }
+      .audio-mini b { display: block; color: #fff; font-size: 1.5rem; }
+      .audio-mini span { display: block; margin-top: 3px; color: #d9ceca; font-size: .8rem; }
+      .language-box { padding: 28px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.05); }
+      .language-box h3 { color: #fff; font: 600 1.55rem "Playfair Display", Georgia, serif; }
+      .language-box p { margin-top: 10px; }
+      .languages { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+      .languages span { padding: 8px 9px; border: 1px solid rgba(255,255,255,.3); color: #fff; font: 500 12px "DM Mono", monospace; }
+      .note-dark { margin-top: 16px; color: #d9ceca; font-size: .84rem; }
+      .content-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .content-card { min-height: 188px; padding: 21px; border: 1px solid var(--line); background: var(--cream); box-shadow: var(--shadow); }
+      .content-card .label { color: var(--brick); font: 700 10px "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+      .content-card b { display: block; margin: 18px 0 6px; color: var(--wine); font-size: 2.3rem; line-height: .95; }
+      .content-card p { color: var(--quiet); font-size: .87rem; }
+      .top-content { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1px; margin-top: 18px; border: 1px solid var(--line); background: var(--line); }
+      .top-content article { padding: 20px; background: var(--cream); }
+      .top-content article:first-child { background: #f2e4de; }
+      .top-content b { display: block; color: var(--wine); font-size: 1.8rem; line-height: 1; }
+      .top-content h3 { margin: 12px 0 7px; font-size: 1.02rem; }
+      .top-content p { color: var(--quiet); font-size: .86rem; }
+      .embed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .embed-card { min-height: 520px; overflow: hidden; border: 1px solid var(--line); background: var(--cream); box-shadow: var(--shadow); }
+      .embed-card iframe { width: 100%; height: 520px; display: block; border: 0; }
+      .insights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #574b48; border: 1px solid #574b48; }
+      .insight { min-height: 244px; padding: 25px; background: #231f1e; }
+      .insight h3 { margin: 14px 0 10px; color: #fff; }
+      .insight .n { color: #eeb6aa; font: 700 11px "DM Mono", monospace; letter-spacing: .08em; }
+      .insight p { color: #d9ceca; font-size: .92rem; }
+      .next { padding: 31px; border: 1px solid #cbb8ae; background: #eadad1; }
+      .next h3 { margin: 8px 0 10px; color: var(--wine); font: 600 1.8rem "Playfair Display", Georgia, serif; }
+      .next p { max-width: 930px; color: #514846; }
+      .actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin-top: 24px; }
+      .action { padding: 17px; border-top: 2px solid var(--brick); background: var(--cream); }
+      .action b { display: block; margin-bottom: 7px; font-size: 1rem; }
+      .action p { color: var(--quiet); font-size: .87rem; }
+      .method { padding: 19px 0; border-top: 1px solid rgba(255,255,255,.25); color: #d9ceca; font-size: .82rem; }
+      .footer { padding: 32px 0 50px; color: var(--quiet); font-size: .82rem; }
+      .footer .wrap { display: flex; justify-content: space-between; gap: 20px; }
+      @media (max-width: 920px) {
+        .section-head, .two-col, .audio-grid { grid-template-columns: 1fr; }
+        .section-head > p { max-width: 650px; }
+        .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .content-grid, .insights, .embed-grid { grid-template-columns: 1fr; }
+        .top-content { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 620px) {
+        .wrap { width: min(100% - 28px, 1160px); }
+        .hero { min-height: 600px; padding-bottom: 42px; background-position: 62% center; }
+        .hero::before { background: linear-gradient(90deg, rgba(12, 10, 10, .86), rgba(12, 10, 10, .57)); }
+        .topline, .footer .wrap { align-items: flex-start; flex-direction: column; }
+        .topline { gap: 9px; }
+        .section { padding: 58px 0; }
+        .metric-grid, .funnel, .submetrics, .actions { grid-template-columns: 1fr; }
+        .signal { grid-template-columns: 1fr; }
+        .hero h1 { font-size: 3.5rem; }
+      }
+      @media print {
+        .section { padding: 35px 0; break-inside: avoid; }
+        .metric, .content-card, .table-wrap { box-shadow: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div class="wrap">
+          <div class="topline">
+            <div class="brand"><span class="brand-mark">N</span><span>NEGOCIANDO BONITO</span></div>
+            <span>1 - 31 JULIO 2026</span>
+          </div>
+          <div class="hero-copy">
+            <h1>Reporte de Julio</h1>
+          </div>
+        </div>
+      </header>
+
+      <section class="section alt">
+        <div class="wrap">
+          <div class="section-head">
+            <div><h2>RESUMEN EJECUTIVO</h2></div>
+          </div>
+          <div class="metric-grid">
+            <article class="metric"><b>5,385</b><span>Visualizaciones en redes</span><p>Registro parcial de 19 piezas publicadas en Instagram y TikTok.</p></article>
+            <article class="metric"><b>1,183</b><span>Vistas de landing</span><p>Resultado reportado por Meta Ads para la campaña de tráfico.</p></article>
+            <article class="metric"><b>435</b><span>Sesiones web</span><p>Total de sesiones atribuidas por GA4 a los canales registrados.</p></article>
+            <article class="metric"><b>126</b><span>Inicios de audio</span><p>Eventos <em>audio_play</em> medidos en GA4.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <div><h2>PAUTA DE TRÁFICO</h2></div>
+            <p>Campaña <strong>NEGOCIANDO BONITO_JULIO26_TRÁFICO</strong>. Los resultados de Meta y las sesiones de GA4 se presentan por separado porque usan metodologías y ventanas de atribución diferentes.</p>
+          </div>
+          <div class="two-col">
+            <aside class="paid-panel">
+              <h3>Inversión de julio</h3><span class="money">$702.21</span><p>MXN invertidos del 1 al 31 de julio en una campaña activa de tráfico.</p>
+              <div class="submetrics"><div><b>27,405</b><span>Impresiones</span></div><div><b>21,220</b><span>Alcance</span></div><div><b>$0.59</b><span>Por vista de landing</span></div></div>
+            </aside>
+            <div class="funnel" style="grid-template-columns: 1fr;">
+              <article class="funnel-step primary"><b>1,183</b><span>Vistas de página de destino</span><p>Resultado de pauta en Meta Ads.</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="wrap">
+          <div class="section-head">
+            <div><p class="eyebrow">Calidad del tráfico</p><h2>La adquisición combina volumen y señales de interés.</h2></div>
+            <p>Paid Social aportó el mayor volumen. Referral concentró la mayor proporción de sesiones con interacción y el mayor tiempo medio de interacción por sesión.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Canal</th><th>Sesiones</th><th>Sesiones con interacción</th><th>Engagement</th><th>Tiempo medio por sesión</th><th>Lectura</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Paid Social</strong></td><td>292</td><td>80</td><td>27.4%</td><td>18 seg.</td><td>Principal fuente de alcance y entrada a la landing.</td></tr>
+                <tr><td><strong>Organic Search</strong></td><td>62</td><td>20</td><td>32.3%</td><td>9 min. 46 seg.</td><td>Tráfico con una interacción media más profunda.</td></tr>
+                <tr><td><strong>Direct</strong></td><td>57</td><td>13</td><td>22.8%</td><td>7 min.</td><td>Visitas sin fuente identificable en GA4.</td></tr>
+                <tr><td><strong>Referral</strong></td><td>23</td><td>13</td><td>56.5%</td><td>29 min. 55 seg.</td><td>Volumen pequeño, pero la señal de involucramiento más alta.</td></tr>
+                <tr><td><strong>Organic Social</strong></td><td>1</td><td>0</td><td>0%</td><td>0 seg.</td><td>Canal social orgánico aún de menor volumen medido.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="panel-note"><strong>Uso por dispositivo</strong><p>Mobile concentra 315 de 349 usuarios activos registrados por dispositivo (90%). Desktop presenta mejor engagement (47.4% frente a 25.2% en mobile), por lo que la experiencia móvil de escucha merece atención prioritaria sin perder la profundidad que aparece en escritorio.</p></div>
+        </div>
+      </section>
+
+      <section class="section dark">
+        <div class="wrap">
+          <div class="section-head">
+            <div><h2>AUDIOLIBRO</h2></div>
+          </div>
+          <div class="audio-grid solo">
+            <article class="audio-stage">
+              <h3>Actividad dentro del reproductor</h3>
+              <p>Los eventos de GA4 confirman actividad y comportamiento de escucha y exploración del audiolibro.</p>
+              <span class="listen-number">126</span><span class="listen-label">Eventos de reproducción</span>
+              <div class="audio-mini single"><div><b>244</b><span>audio_seek</span></div></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="wrap">
+          <div class="section-head">
+            <div><h2>REDES SOCIALES</h2></div>
+          </div>
+          <div class="content-grid">
+            <article class="content-card"><span class="label">Alcance total</span><b>5,385</b><p>Visualizaciones registradas en el contenido de julio.</p></article>
+            <article class="content-card"><span class="label">Instagram</span><b>4,185</b><p>Visualizaciones de 17 publicaciones. Se registraron 271 interacciones y 15 visitas al perfil.</p></article>
+            <article class="content-card"><span class="label">TikTok</span><b>1,200</b><p>Visualizaciones de 2 piezas. Se registraron 48 interacciones y 6 nuevos seguidores.</p></article>
+          </div>
+          <div class="embed-grid" style="margin-top: 18px;">
+            <article class="embed-card"><iframe title="Contenido destacado de Instagram" src="https://www.instagram.com/reel/DbUM-a0Bqwg/embed/" loading="lazy" allowfullscreen></iframe></article>
+            <article class="embed-card"><iframe title="Contenido destacado de Instagram" src="https://www.instagram.com/p/DbBNnBnDXT-/embed/" loading="lazy" allowfullscreen></iframe></article>
+            <article class="embed-card"><iframe title="Contenido destacado de TikTok" src="https://www.tiktok.com/embed/v2/7667343318094728456" loading="lazy" allowfullscreen></iframe></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section dark">
+        <div class="wrap">
+          <div class="section-head"><div><h2>LECTURA DE RESULTADOS</h2></div></div>
+          <div class="insights">
+            <article class="insight"><span class="n">01 / TRÁFICO</span><h3>La pauta sí llevó volumen a la landing.</h3></article>
+            <article class="insight"><span class="n">02 / ESCUCHA</span><h3>Hay señales reales de uso del audiolibro.</h3></article>
+            <article class="insight"><span class="n">03 / CONTENIDO</span><h3>Los formatos colaborativos y de video concentraron las publicaciones con mayor visualización.</h3></article>
+            <article class="insight"><span class="n">04 / OPTIMIZACIÓN</span><h3>Mejorar copys, explicar mejor la oferta y ajustar según lo que indique la data.</h3></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="method"><div class="wrap"><strong>Notas de medición.</strong> Periodo: 1 al 31 de julio de 2026. Fuentes: Meta Ads, Google Analytics 4, exploración de rutas, bitácora de contenidos de Instagram/TikTok y revisión visual del sitio. El reporte no incluye ventas, ingresos, alcance orgánico completo ni finalizaciones de audio porque no se compartieron o no están configurados como eventos clave.</div></section>
+      <footer class="footer"><div class="wrap"><span>NEGOCIANDO BONITO</span><span>Reporte de julio 2026</span></div></footer>
+    </main>
+  </body>
+</html>
